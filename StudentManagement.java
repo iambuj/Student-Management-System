@@ -44,6 +44,7 @@ public class StudentManagement {
 
         int userChoice = 0;
         while(userChoice != 6) {
+            System.out.println("---------------------------------");
             System.out.println("""
             1. Add Student
             2. Display All Students
@@ -51,9 +52,12 @@ public class StudentManagement {
             4. Delete Student
             5. Update Student Marks
             6. Exit""");
+            System.out.println("---------------------------------");
+
             System.out.print("Enter Your Choice : ");
             userChoice = sc.nextInt();
             if(userChoice == 1){
+                System.out.println("---------------------------------");
                 System.out.print("Enter the number of Students : ");
                 int totalStudents = sc.nextInt();
                 sc.nextLine();
@@ -66,19 +70,40 @@ public class StudentManagement {
 
                     System.out.print("Enter roll number: ");
                     int rollNumber = sc.nextInt();
+                    boolean duplicateRollNumber = false;
+                    for (Student existingStudent : students) {
+                        if (existingStudent.getRollNumber() == rollNumber) {
+                            duplicateRollNumber = true;
+                            break;
+                        }
+                    }
+                    if (duplicateRollNumber) {
+                        System.out.println("Roll number already exists. Please enter the student details again.");
+                        sc.nextLine();
+                        i--;
+                        continue;
+                    }
 
-                    System.out.print("Enter marks: ");
-                    double marks = sc.nextDouble();
-                    sc.nextLine();
+                    double marks = -1;
+                    while(marks < 0 || marks > 100){
+                        System.out.print("Enter marks: ");
+                        marks = sc.nextDouble();
+                        sc.nextLine();
 
+                        if(marks < 0 || marks > 100) {
+                        System.out.println("------------------------");
+                        System.out.println("Enter valid marks...");
+                        System.out.println("------------------------");
+                        }
+                    }
                     Student s = new Student(name, rollNumber, marks);
                     students.add(s);
                     
-                    System.out.println();
+                    System.out.println("---------------------------------");
+                    System.out.println("Students Added Successfully...");
+                    System.out.println("---------------------------------");
                 }
-                System.out.println("Students Added Successfully...");
-
-                System.out.println();
+                
             }
 
             else if(userChoice == 2) {
@@ -99,7 +124,7 @@ public class StudentManagement {
                 }
             }
             else if(userChoice == 3) {
-                System.out.println();
+                System.out.println("---------------------------------");
                 found = false;
                 if(students.size() == 0) {
                     System.out.println("Empty Student Record...");
@@ -127,7 +152,7 @@ public class StudentManagement {
             }
 
             else if(userChoice == 4) {
-                System.out.println();
+                System.out.println("---------------------------------");
                 found = false;
 
                 if(students.size() == 0) {
@@ -159,7 +184,7 @@ public class StudentManagement {
                 System.out.println();
             }
             else if(userChoice == 5) {
-                System.out.println();
+                System.out.println("---------------------------------");
 
                 found = false;
 
@@ -191,14 +216,47 @@ public class StudentManagement {
                 }
             }
             else if(userChoice == 6) {
+                System.out.println("---------------------------------");
                 System.out.println("Thanks for using Our Servies...");
+                System.out.println("---------------------------------");
             }
             else{
+                System.out.println("---------------------------------");
                 System.out.println("""
                     Invalid Choice 😭
                     Enter valid Choice ...
                 """);
+                System.out.println("---------------------------------");
             }
+        }
+
+        if(students.isEmpty()) {
+            System.out.println("No Student Records Found...");
+        }
+        else{
+        double totalMarks = 0;
+        double highestMarks = 0;
+
+        for(int i = 0; i < students.size(); i++) {
+            totalMarks += students.get(i).getMarks();
+
+            if(highestMarks < students.get(i).getMarks()) {
+                highestMarks = students.get(i).getMarks();
+            }
+        }
+        double lowestMarks = students.get(0).getMarks();
+        for(int i = 1; i < students.size(); i++) {
+            if(lowestMarks > students.get(i).getMarks()) {
+                lowestMarks = students.get(i).getMarks();
+            }
+        }
+        double averageMarks = totalMarks/students.size();
+        
+        System.out.println("Total Students = " + students.size());
+        System.out.println("Highest Marks = " + highestMarks);
+        System.out.println("Lowest Marks = " + lowestMarks);
+        System.out.println("Average Marks : " + averageMarks);
+        System.out.println("---------------------------------");
         }
     }
 }
