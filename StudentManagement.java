@@ -23,10 +23,16 @@ class Student {
     public double getMarks() {
     return marks;
     }
+
+    public void setMarks(double marks) {
+        this.marks = marks;
+    }
 }
 
 public class StudentManagement {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        boolean found = false;
         System.out.println("================================");
         System.out.println("    STUDENT MANAGEMENT SYSTEM    ");
         System.out.println("================================");
@@ -34,36 +40,165 @@ public class StudentManagement {
         System.out.println();
 
         System.out.println("Welcome!");
-
-        Scanner sc = new Scanner(System.in);
         ArrayList<Student> students = new ArrayList<>();
 
-        for (int i = 1; i <= 5; i++) {
-        System.out.println("Enter details of student " + i);
+        int userChoice = 0;
+        while(userChoice != 6) {
+            System.out.println("""
+            1. Add Student
+            2. Display All Students
+            3. Search Student
+            4. Delete Student
+            5. Update Student Marks
+            6. Exit""");
+            System.out.print("Enter Your Choice : ");
+            userChoice = sc.nextInt();
+            if(userChoice == 1){
+                System.out.print("Enter the number of Students : ");
+                int totalStudents = sc.nextInt();
+                sc.nextLine();
+                System.out.println();
+                for (int i = 1; i <= totalStudents; i++) {
+                    System.out.println("Enter details of student " + i);
 
-        System.out.print("Enter name: ");
-        String name = sc.nextLine();
+                    System.out.print("Enter name: ");
+                    String name = sc.nextLine();
 
-        System.out.print("Enter roll number: ");
-        int rollNumber = sc.nextInt();
+                    System.out.print("Enter roll number: ");
+                    int rollNumber = sc.nextInt();
 
-        System.out.print("Enter marks: ");
-        double marks = sc.nextDouble();
-        sc.nextLine();
+                    System.out.print("Enter marks: ");
+                    double marks = sc.nextDouble();
+                    sc.nextLine();
 
-        Student s = new Student(name, rollNumber, marks);
-        students.add(s);
-        }
-        System.out.print("Enter the roll Number to search for student : ");
-        int findStudent = sc.nextInt();
+                    Student s = new Student(name, rollNumber, marks);
+                    students.add(s);
+                    
+                    System.out.println();
+                }
+                System.out.println("Students Added Successfully...");
 
-        
-        
-        for (Student s : students) {
-        System.out.println("Name: " + s.getName());
-        System.out.println("Roll Number: " + s.getRollNumber());
-        System.out.println("Marks: " + s.getMarks());
-        System.out.println("================================");
+                System.out.println();
+            }
+
+            else if(userChoice == 2) {
+                System.out.println();
+
+                if(students.size() == 0) {
+                    System.out.println("No Students Record Found...");
+                }
+                else{
+                    for (Student s : students) {
+                    System.out.println("Name: " + s.getName());
+                    System.out.println("Roll Number: " + s.getRollNumber());
+                    System.out.println("Marks: " + s.getMarks());
+                    System.out.println("================================");
+                    }
+
+                    System.out.println();
+                }
+            }
+            else if(userChoice == 3) {
+                System.out.println();
+                found = false;
+                if(students.size() == 0) {
+                    System.out.println("Empty Student Record...");
+                }
+                else{
+                    System.out.print("Enter the roll Number to search for student : ");
+                    int findStudent = sc.nextInt();
+
+                    System.out.println();
+                    for(int i = 0; i  < students.size(); i++) {
+                        if (students.get(i).getRollNumber() == findStudent) {
+                        System.out.println("Name : " + students.get(i).getName());
+                        System.out.println("Roll number : " + students.get(i).getRollNumber());
+                        System.out.println("Marks : " + students.get(i).getMarks());
+
+                        found = true;
+                        }
+                    }
+                }
+                if(!found){
+                    System.out.println("Student Not Found ");
+                }
+
+                System.out.println();
+            }
+
+            else if(userChoice == 4) {
+                System.out.println();
+                found = false;
+
+                if(students.size() == 0) {
+                    System.out.println("""
+                        Empty Student Record...
+
+                        Service Unavailable 😭.
+                    """);
+                }
+                else{
+
+                    System.out.print("Enter roll number of student to delete: ");
+                    int deleteStudent = sc.nextInt();
+
+                    for (int i = 0; i < students.size(); i++) {
+                        if (students.get(i).getRollNumber() == deleteStudent) {
+                            students.remove(i);
+                            found = true;
+                            System.out.println();
+                            System.out.println("Student deleted successfully!");
+                            break;
+                        }
+                    }
+                }
+                if (!found) {
+                    System.out.println("Student Not Found...");
+                }
+
+                System.out.println();
+            }
+            else if(userChoice == 5) {
+                System.out.println();
+
+                found = false;
+
+                if(students.size() == 0) {
+                    System.out.println("Empty Student Record...");
+                }
+
+                else{   
+                    System.out.print("Enter the roll number of the student to update its marks : ");
+                    int updateUser = sc.nextInt();
+                    for(int i = 0; i < students.size(); i++) {
+                        if(students.get(i).getRollNumber() == updateUser) {
+                            System.out.print("Enter the new Marks : ");
+                            double newMarks = sc.nextDouble();
+
+                            students.get(i).setMarks(newMarks);
+                            found = true;
+
+                            System.out.println();
+
+                            System.out.println("Student Updated successfully!");
+
+                            break;
+                        }
+                    }
+                }
+                if(!found) {
+                    System.out.println("Student Not Found...");
+                }
+            }
+            else if(userChoice == 6) {
+                System.out.println("Thanks for using Our Servies...");
+            }
+            else{
+                System.out.println("""
+                    Invalid Choice 😭
+                    Enter valid Choice ...
+                """);
+            }
         }
     }
 }
